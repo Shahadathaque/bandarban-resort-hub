@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import bcrypt from 'bcryptjs';
+import { seedExploreDemo } from './explore.mjs';
 export async function seedDemo(db) {
-  if (await db.get('SELECT id FROM users LIMIT 1')) return;
+  if (await db.get('SELECT id FROM users LIMIT 1')) { await seedExploreDemo(db); return; }
   const hash = await bcrypt.hash('Bandarban123!', 12);
   await db.transaction(async (tx) => {
     for (const [id, name, email, role] of [
@@ -15,4 +16,5 @@ export async function seedDemo(db) {
       await tx.run('INSERT INTO rooms (id, resort_id, name, price, capacity, inventory, metadata) VALUES (?, ?, ?, ?, ?, ?, ?)', [`${resort.id}-standard`,resort.id,resort.room,resort.price,resort.capacity,5,JSON.stringify({type:'Standard',description:resort.description,amenities:resort.amenities,image:'/images/room.jpg'})]);
     }
   });
+  await seedExploreDemo(db);
 }

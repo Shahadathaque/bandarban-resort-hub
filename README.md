@@ -20,7 +20,7 @@ npm run dev
 
 `npm run dev` starts all four processes. Ctrl+C stops the owned process groups. The frontend apps reload automatically; restart the backend after API source changes, or run its optional `dev:watch` script separately on systems with sufficient file watchers.
 
-Demo accounts are seeded only in local demo mode, and only into an empty database:
+Demo accounts are seeded only in local demo mode, and only into an empty database. The destination demo stays are added once to existing local demo databases without resetting their rooms or rates:
 
 | Role | Email | Password |
 | --- | --- | --- |
@@ -61,6 +61,16 @@ flowchart LR
 - Admin overview with data-derived metrics/activity, resort publishing, account creation/password reset, traveler directory, and payment/refund records.
 - Hotel portal with property editing, room-type creation/editing, pricing/facilities/inventory controls, date-block calendar, and accept/decline decisions.
 - Backend role and ownership checks, input validation, parameterized queries, password hashing, HttpOnly session cookies, mutation origin checks, login rate limiting, server-calculated pricing, transaction-protected inventory, and session revocation on password reset.
+
+## Explore Places
+
+Choose **Explore Places** from the customer navigation or the Book Hotel / Explore Places switch. Start on the Bangladesh map, select the highlighted **Bandarban** district, then scroll the mouse wheel or pinch the trackpad to zoom. Click and drag in any direction to pan, swipe horizontally on a trackpad (or use Shift+wheel) to move sideways, right-drag to tilt/rotate, switch between Satellite and Map views, or toggle 3D elevation. Selecting a named pin or destination closes the expanded map and smoothly scrolls to its full photo gallery, live room details, nightly prices, amenities, and nearby discoveries. Switch between Places and Stays & prices to see destination or accommodation-price pins.
+
+`shared/explore.json` contains the 33 destinations, eight region groupings, and 14 hotel-to-attraction reference guides extracted from the supplied `faltu.docx`. Nearby places and separate road/trek itineraries retain their distinctions. The five embedded images are representative; map coordinates are approximate area pins. The reference hotels are guide entries without booking inventory.
+
+In local demo mode, `seedExploreDemo` adds one fictional hotel, resort, or jhum cottage per destination, with a room type and persisted price/inventory. Seeding is idempotent and preserves subsequent management edits. All destination content and published demo stays are fetched through `GET /api/explore`; booking requests use the existing backend inventory and price checks. No existing sample resort is matched to a destination.
+
+The map uses MapLibre GL JS with Mapterhorn elevation tiles for actual 3D terrain, Esri World Imagery for satellite view, OpenStreetMap for street view, and a locally served geoBoundaries district layer. WebGL and Internet access are needed for 3D imagery/elevation. A Leaflet 2D map with wheel/pinch zoom is available if WebGL cannot initialize; local boundaries and pins remain usable when tiles fail. Other districts have no selectable content. See `ASSETS.md` for map and image attribution.
 
 ## Configuration
 

@@ -7,6 +7,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { randomUUID, randomBytes } from 'node:crypto';
 import { z } from 'zod';
+import { exploreCatalog } from './explore.mjs';
 import { registerSchema,loginSchema,bookingSchema,datesSchema,roomSchema,resortSchema,nightsBetween,calculatePrice,calculateRefund } from './validation.mjs';
 
 export function createApp(db, options = {}) {
@@ -109,6 +110,13 @@ export function createApp(db, options = {}) {
     let rows=await db.all("SELECT * FROM resorts WHERE status = 'published'");
     if(req.query.q) rows=rows.filter(r=>`${r.name} ${r.area} ${r.location}`.toLowerCase().includes(String(req.query.q).toLowerCase()));
     res.json({resorts:await Promise.all(rows.map(publicResort))});
+  });
+  app.get('/api/explore',async(req,res)=>{
+    const rows=await db.all("SELECT * FROM resorts WHERE status='published'");
+    // Match by the seed's stable IDs; publication, rates and room details remain live.
+    const ids=new Set(exploreCatalog.places.map(place=>place.demoStayId));
+    const stays=await Promise.all(rows.filter(row=>ids.has(row.id)).map(publicResort));
+    res.json({...exploreCatalog,stays,demoMode});
   });
   app.get('/api/resorts/:id',async(req,res)=>{
     const row=await db.get("SELECT * FROM resorts WHERE id=? AND status='published'",[req.params.id]);

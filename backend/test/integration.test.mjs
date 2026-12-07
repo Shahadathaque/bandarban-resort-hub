@@ -115,3 +115,43 @@ test('SQLite records persist across database reopen',async()=>{
     assert.equal((await db.get('SELECT name FROM users WHERE id=?',['persisted'])).name,'Persistent User');
   }finally{await db.close();fs.rmSync(folder,{recursive:true,force:true});process.env.DB_FILE=':memory:';}
 });
+
+test('exploration uses document relationships and persisted demo stays',async t=>{
+  const db=await openDatabase();await seedDemo(db);
+  const app=createApp(db,{demoMode:true});
+  const server=app.listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));
+  const request=client(`http://127.0.0.1:${server.address().port}`);
+  t.after(async()=>{await new Promise(resolve=>server.close(resolve));await db.close();});
+  const result=await request('/explore');assert.equal(result.status,200);
+  const {places,stays,guideHotels}=result.body;
+  assert.equal(places.length,33);assert.equal(stays.length,33);assert.equal(guideHotels.length,14);
+  assert.equal(new Set(places.map(place=>place.id)).size,33);
+  for(const place of places){
+    assert.equal(place.coordinateAccuracy,'approximate');
+    const stay=stays.find(stay=>stay.id===place.demoStayId);assert.ok(stay);assert.equal(stay.fictional,true);
+    const detail=await request(`/resorts/${stay.id}`);assert.equal(detail.status,200);
+    assert.equal(detail.body.rooms.length,1);assert.equal(detail.body.rooms[0].inventory,3);
+    assert.ok(detail.body.rooms[0].price>0);
+  }
+  const sairu=guideHotels.find(hotel=>hotel.name==='SAIRU Hill Resorts Limited');
+  assert.ok(sairu.nearby.some(link=>link.placeId==='chimbuk'&&link.relationship.includes('10–11')));
+  assert.equal(sairu.nearby.some(link=>link.placeId==='nafakhum'),false);
+  for(const hotel of guideHotels)for(const link of hotel.nearby)assert.ok(places.some(place=>place.id===link.placeId));
+  const mirinja=places.find(place=>place.id==='mirinja-falls');assert.equal(mirinja.hidden,true);
+  const id=places[0].demoStayId;
+  await db.run('UPDATE resorts SET price=? WHERE id=?',[4700,id]);
+  await db.run('UPDATE rooms SET price=? WHERE resort_id=?',[4700,id]);
+  await seedDemo(db);
+  assert.equal((await request('/explore')).body.stays.find(stay=>stay.id===id).price,4700);
+  assert.equal((await db.get('SELECT COUNT(*) AS count FROM resorts')).count,39);
+  await db.run("UPDATE resorts SET status='pending' WHERE id=?",[id]);
+  assert.equal((await request('/explore')).body.stays.some(stay=>stay.id===id),false);
+  await db.run("UPDATE resorts SET status='published' WHERE id=?",[id]);
+  await request('/auth/login','POST',{email:'traveler@bandarban.demo',password:'Bandarban123!'});
+  const booking=await request('/bookings','POST',{resortId:id,roomId:`${id}-standard`,checkIn:'2099-06-01',checkOut:'2099-06-03',rooms:1,guests:2,name:'Demo Explorer',phone:'+8801700000000',acceptPolicy:true,paymentMethod:'demo'});
+  assert.equal(booking.status,201);assert.equal(booking.body.booking.total,9870);
+  const availability=await request(`/resorts/${id}/availability?checkIn=2099-06-01&checkOut=2099-06-03`);
+  assert.equal(availability.body.rooms[0].available,2);
+  assert.equal((await request(`/bookings/${booking.body.booking.id}/cancel`,'POST')).status,200);
+  assert.equal((await request(`/resorts/${id}/availability?checkIn=2099-06-01&checkOut=2099-06-03`)).body.rooms[0].available,3);
+});

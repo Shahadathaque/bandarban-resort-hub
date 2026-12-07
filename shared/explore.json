@@ -1,0 +1,1038 @@
+{
+  "source": "faltu.docx",
+  "regions": [
+    {
+      "id": "sadar",
+      "name": "Bandarban Sadar"
+    },
+    {
+      "id": "chimbuk-nilgiri",
+      "name": "Chimbuk–Nilgiri Road"
+    },
+    {
+      "id": "lama",
+      "name": "Lama"
+    },
+    {
+      "id": "ruma",
+      "name": "Ruma"
+    },
+    {
+      "id": "thanchi",
+      "name": "Thanchi"
+    },
+    {
+      "id": "alikadam",
+      "name": "Alikadam"
+    },
+    {
+      "id": "rowangchhari",
+      "name": "Rowangchhari"
+    },
+    {
+      "id": "remote",
+      "name": "Remote trekking"
+    }
+  ],
+  "places": [
+    {
+      "id": "meghla",
+      "name": "Meghla Tourist Complex",
+      "regionId": "sadar",
+      "lat": 22.193,
+      "lng": 92.19,
+      "kind": "Lake & bridge",
+      "image": "/images/explore/bridge.jpg",
+      "description": "Walk among the lake, hanging bridge and green hills.",
+      "hidden": false,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-meghla"
+    },
+    {
+      "id": "nilachal",
+      "name": "Nilachal Hill",
+      "regionId": "sadar",
+      "lat": 22.164,
+      "lng": 92.217,
+      "kind": "Viewpoint",
+      "image": "/images/explore/hill-deck.jpg",
+      "description": "A hilltop panorama over Bandarban and its rolling valleys.",
+      "hidden": false,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-nilachal"
+    },
+    {
+      "id": "golden-temple",
+      "name": "Golden Temple",
+      "regionId": "sadar",
+      "lat": 22.221,
+      "lng": 92.225,
+      "kind": "Culture",
+      "image": "/images/explore/hills.jpg",
+      "description": "Buddha Dhatu Jadi, also known as the Golden Temple.",
+      "hidden": false,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-golden-temple"
+    },
+    {
+      "id": "prantik",
+      "name": "Prantik Lake",
+      "regionId": "sadar",
+      "lat": 22.244,
+      "lng": 92.18,
+      "kind": "Lake",
+      "image": "/images/explore/lake.jpg",
+      "description": "A separate short-trip destination in the Sadar area.",
+      "hidden": false,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-prantik"
+    },
+    {
+      "id": "shoilo-propat",
+      "name": "Shoilo Propat Waterfall",
+      "regionId": "sadar",
+      "lat": 22.153,
+      "lng": 92.232,
+      "kind": "Waterfall",
+      "image": "/images/explore/waterfall.jpg",
+      "description": "A waterfall stop on the Chimbuk–Thanchi road corridor.",
+      "hidden": false,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-shoilo-propat"
+    },
+    {
+      "id": "milonchhori",
+      "name": "Milonchhori",
+      "regionId": "sadar",
+      "lat": 22.171,
+      "lng": 92.227,
+      "kind": "Valley",
+      "image": "/images/explore/hills.jpg",
+      "description": "Hills and valley views along the road out of Bandarban town.",
+      "hidden": false,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-milonchhori"
+    },
+    {
+      "id": "raj-vihar",
+      "name": "Raj Vihar",
+      "regionId": "sadar",
+      "lat": 22.198,
+      "lng": 92.219,
+      "kind": "Culture",
+      "image": "/images/explore/hills.jpg",
+      "description": "A cultural stop listed in the Bandarban Sadar guide.",
+      "hidden": false,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-raj-vihar"
+    },
+    {
+      "id": "ujanipara",
+      "name": "Ujanipara Vihar",
+      "regionId": "sadar",
+      "lat": 22.205,
+      "lng": 92.222,
+      "kind": "Culture",
+      "image": "/images/explore/hills.jpg",
+      "description": "A Buddhist heritage stop in the Sadar area.",
+      "hidden": false,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-ujanipara"
+    },
+    {
+      "id": "chimbuk",
+      "name": "Chimbuk Hill",
+      "regionId": "chimbuk-nilgiri",
+      "lat": 22.09,
+      "lng": 92.284,
+      "kind": "Viewpoint",
+      "image": "/images/explore/hills.jpg",
+      "description": "Follow the hill road toward wide-open mountain views.",
+      "hidden": false,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-chimbuk"
+    },
+    {
+      "id": "nilgiri",
+      "name": "Nilgiri Viewpoint",
+      "regionId": "chimbuk-nilgiri",
+      "lat": 21.916,
+      "lng": 92.33,
+      "kind": "Viewpoint",
+      "image": "/images/explore/hill-deck.jpg",
+      "description": "A mountain viewpoint and resort destination on the Thanchi road.",
+      "hidden": false,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-nilgiri"
+    },
+    {
+      "id": "titanic",
+      "name": "Titanic Viewpoint",
+      "regionId": "chimbuk-nilgiri",
+      "lat": 22.114,
+      "lng": 92.26,
+      "kind": "Viewpoint",
+      "image": "/images/explore/hill-deck.jpg",
+      "description": "A viewpoint on the Chimbuk–Nilgiri road itinerary.",
+      "hidden": false,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-titanic"
+    },
+    {
+      "id": "double-hand",
+      "name": "Double Hand Viewpoint",
+      "regionId": "chimbuk-nilgiri",
+      "lat": 22.129,
+      "lng": 92.245,
+      "kind": "Viewpoint",
+      "image": "/images/explore/hill-deck.jpg",
+      "description": "A scenic viewpoint listed in the road-corridor guide.",
+      "hidden": false,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-double-hand"
+    },
+    {
+      "id": "mirinja",
+      "name": "Mirinja Valley",
+      "regionId": "lama",
+      "lat": 21.777,
+      "lng": 92.214,
+      "kind": "Valley",
+      "image": "/images/explore/hills.jpg",
+      "description": "Clouds, ridgelines, and sunrise and sunset viewpoints in Lama.",
+      "hidden": false,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-mirinja"
+    },
+    {
+      "id": "fashiakhali",
+      "name": "Fashiakhali",
+      "regionId": "lama",
+      "lat": 21.715,
+      "lng": 92.137,
+      "kind": "Nature",
+      "image": "/images/explore/hills.jpg",
+      "description": "A separate outing within the wider Lama region.",
+      "hidden": false,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-fashiakhali"
+    },
+    {
+      "id": "quantum",
+      "name": "Quantum Foundation",
+      "regionId": "lama",
+      "lat": 21.8,
+      "lng": 92.253,
+      "kind": "Nature",
+      "image": "/images/explore/hills.jpg",
+      "description": "An additional Lama-region trip in the supplied guide.",
+      "hidden": false,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-quantum"
+    },
+    {
+      "id": "sukhia",
+      "name": "Sukhia Valley",
+      "regionId": "lama",
+      "lat": 21.788,
+      "lng": 92.226,
+      "kind": "Valley",
+      "image": "/images/explore/hills.jpg",
+      "description": "A scenic valley option whose local route needs confirmation.",
+      "hidden": true,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-sukhia"
+    },
+    {
+      "id": "boga",
+      "name": "Boga Lake",
+      "regionId": "ruma",
+      "lat": 21.978,
+      "lng": 92.464,
+      "kind": "Lake",
+      "image": "/images/explore/lake.jpg",
+      "description": "A mountain lake in the Ruma trekking region.",
+      "hidden": false,
+      "remote": true,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-boga"
+    },
+    {
+      "id": "keokradong",
+      "name": "Keokradong",
+      "regionId": "ruma",
+      "lat": 21.948,
+      "lng": 92.498,
+      "kind": "Trek",
+      "image": "/images/explore/hills.jpg",
+      "description": "A mountain trekking destination in the Ruma region.",
+      "hidden": false,
+      "remote": true,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-keokradong"
+    },
+    {
+      "id": "jadipai",
+      "name": "Jadipai Waterfall",
+      "regionId": "ruma",
+      "lat": 21.923,
+      "lng": 92.508,
+      "kind": "Waterfall",
+      "image": "/images/explore/waterfall.jpg",
+      "description": "A trekking-region waterfall, separate from the town sightseeing circuit.",
+      "hidden": false,
+      "remote": true,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-jadipai"
+    },
+    {
+      "id": "rijuk",
+      "name": "Rijuk Waterfall",
+      "regionId": "ruma",
+      "lat": 22.016,
+      "lng": 92.443,
+      "kind": "Waterfall",
+      "image": "/images/explore/waterfall.jpg",
+      "description": "A waterfall destination listed in the Ruma guide.",
+      "hidden": false,
+      "remote": true,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-rijuk"
+    },
+    {
+      "id": "raikkhong",
+      "name": "Raikkhong Lake",
+      "regionId": "ruma",
+      "lat": 21.902,
+      "lng": 92.529,
+      "kind": "Lake",
+      "image": "/images/explore/lake.jpg",
+      "description": "A remote lake destination requiring locally confirmed access.",
+      "hidden": true,
+      "remote": true,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-raikkhong"
+    },
+    {
+      "id": "jingsiam",
+      "name": "Jingsiam Fall",
+      "regionId": "ruma",
+      "lat": 21.956,
+      "lng": 92.478,
+      "kind": "Waterfall",
+      "image": "/images/explore/waterfall.jpg",
+      "description": "A waterfall in the document’s Ruma destination list.",
+      "hidden": true,
+      "remote": true,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-jingsiam"
+    },
+    {
+      "id": "nafakhum",
+      "name": "Nafakhum Waterfall",
+      "regionId": "thanchi",
+      "lat": 21.728,
+      "lng": 92.518,
+      "kind": "Waterfall",
+      "image": "/images/explore/waterfall.jpg",
+      "description": "A remote waterfall trip in the Thanchi region.",
+      "hidden": false,
+      "remote": true,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-nafakhum"
+    },
+    {
+      "id": "remakri",
+      "name": "Remakri Waterfall",
+      "regionId": "thanchi",
+      "lat": 21.785,
+      "lng": 92.508,
+      "kind": "Waterfall",
+      "image": "/images/explore/waterfall.jpg",
+      "description": "A waterfall and river-region stop on a Thanchi itinerary.",
+      "hidden": false,
+      "remote": true,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-remakri"
+    },
+    {
+      "id": "amiakhum",
+      "name": "Amiakhum Waterfall",
+      "regionId": "thanchi",
+      "lat": 21.68,
+      "lng": 92.515,
+      "kind": "Waterfall",
+      "image": "/images/explore/waterfall.jpg",
+      "description": "A remote waterfall destination requiring a locally confirmed route.",
+      "hidden": false,
+      "remote": true,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-amiakhum"
+    },
+    {
+      "id": "shatbhai",
+      "name": "Shatbhai Khum",
+      "regionId": "thanchi",
+      "lat": 21.695,
+      "lng": 92.51,
+      "kind": "River",
+      "image": "/images/explore/waterfall.jpg",
+      "description": "A remote khum destination listed with the Thanchi places.",
+      "hidden": true,
+      "remote": true,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-shatbhai"
+    },
+    {
+      "id": "tindu",
+      "name": "Tindu",
+      "regionId": "thanchi",
+      "lat": 21.82,
+      "lng": 92.48,
+      "kind": "River",
+      "image": "/images/explore/lake.jpg",
+      "description": "A river landscape destination in the Thanchi region.",
+      "hidden": false,
+      "remote": true,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-tindu"
+    },
+    {
+      "id": "alis-cave",
+      "name": "Ali’s Cave / Alir Surang",
+      "regionId": "alikadam",
+      "lat": 21.639,
+      "lng": 92.31,
+      "kind": "Cave",
+      "image": "/images/explore/hills.jpg",
+      "description": "The Alikadam cave destination named in the supplied guide.",
+      "hidden": false,
+      "remote": true,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-alis-cave"
+    },
+    {
+      "id": "sippi",
+      "name": "Sippi Arsuang",
+      "regionId": "rowangchhari",
+      "lat": 22.053,
+      "lng": 92.493,
+      "kind": "Trek",
+      "image": "/images/explore/hills.jpg",
+      "description": "A trekking destination associated with Rowangchhari.",
+      "hidden": true,
+      "remote": true,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-sippi"
+    },
+    {
+      "id": "tinap",
+      "name": "Tinap Saitar",
+      "regionId": "remote",
+      "lat": 22.019,
+      "lng": 92.52,
+      "kind": "Waterfall",
+      "image": "/images/explore/waterfall.jpg",
+      "description": "A remote trekking location; it is not a nearby stop for every hotel.",
+      "hidden": true,
+      "remote": true,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-tinap"
+    },
+    {
+      "id": "baklai",
+      "name": "Baklai Waterfall",
+      "regionId": "remote",
+      "lat": 21.813,
+      "lng": 92.475,
+      "kind": "Waterfall",
+      "image": "/images/explore/waterfall.jpg",
+      "description": "A remote trekking waterfall, outside the town sightseeing circuit.",
+      "hidden": true,
+      "remote": true,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-baklai"
+    },
+    {
+      "id": "mirinja-falls",
+      "name": "Mirinja Falls",
+      "regionId": "lama",
+      "lat": 21.762,
+      "lng": 92.221,
+      "kind": "Waterfall",
+      "image": "/images/explore/waterfall.jpg",
+      "description": "A locally known hidden waterfall mentioned with Mirinja Valley Resort.",
+      "hidden": true,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-mirinja-falls"
+    },
+    {
+      "id": "nilachal-love",
+      "name": "Nilachal Love Point",
+      "regionId": "sadar",
+      "lat": 22.161,
+      "lng": 92.216,
+      "kind": "Viewpoint",
+      "image": "/images/explore/hill-deck.jpg",
+      "description": "A nearby Nilachal-area viewpoint mentioned with Ecosense Resort.",
+      "hidden": false,
+      "remote": false,
+      "coordinateAccuracy": "approximate",
+      "demoStayId": "explore-nilachal-love"
+    }
+  ],
+  "guideHotels": [
+    {
+      "id": "guide-1",
+      "name": "SAIRU Hill Resorts Limited",
+      "location": "Baro Mile, Y-Junction, Chimbuk Road, Shualock, Bandarban",
+      "regionId": "chimbuk-nilgiri",
+      "image": "/images/explore/hill-deck.jpg",
+      "nearby": [
+        {
+          "placeId": "chimbuk",
+          "relationship": "Approx. 10–11 min drive"
+        },
+        {
+          "placeId": "titanic",
+          "relationship": "Approx. 24 min drive"
+        },
+        {
+          "placeId": "shoilo-propat",
+          "relationship": "Approx. 26–27 min drive"
+        },
+        {
+          "placeId": "nilachal",
+          "relationship": "Approx. 38–39 min drive"
+        },
+        {
+          "placeId": "double-hand",
+          "relationship": "Approx. 42 min drive"
+        },
+        {
+          "placeId": "meghla",
+          "relationship": "Approx. 47–49 min drive"
+        },
+        {
+          "placeId": "golden-temple",
+          "relationship": "Approx. 57 min drive"
+        },
+        {
+          "placeId": "prantik",
+          "relationship": "Approx. 1 hr 4–6 min drive"
+        }
+      ],
+      "sourceText": [
+        "SAIRU Hill Resorts Limited",
+        "এলাকা: Baro Mile, Y-Junction, Chimbuk Road, Shualock, Bandarban",
+        "কাছাকাছি / একই ভ্রমণ-করিডরের জায়গা:",
+        "Chimbuk Hill — প্রায় ১০–১১ মিনিট গাড়িতে",
+        "Titanic Viewpoint — প্রায় ২৪ মিনিট",
+        "Shoilo Propat Waterfall — প্রায় ২৬–২৭ মিনিট",
+        "Nilachal Tourist Center — প্রায় ৩৮–৩৯ মিনিট",
+        "Double Hand Viewpoint — প্রায় ৪২ মিনিট",
+        "Meghla Tourism Complex — প্রায় ৪৭–৪৯ মিনিট",
+        "Golden Temple (Buddha Dhatu Jadi) — প্রায় ৫৭ মিনিট",
+        "Prantik Lake — প্রায় ১ ঘণ্টা ৪–৬ মিনিট",
+        "নোট: SAIRU-র নিজস্ব পাহাড়, উপত্যকা, সাঙ্গু নদী ও পরিষ্কার দিনে Bay of Bengal-এর দিকে 360° panoramic view রয়েছে। উপরোক্ত সময়গুলো Google Travel-এর আনুমানিক drive time; রাস্তা/আবহাওয়ায় বদলাতে পারে।"
+      ],
+      "bookable": false
+    },
+    {
+      "id": "guide-2",
+      "name": "Ecosense Resort",
+      "location": "Nilachal Road, Bandarban Sadar",
+      "regionId": "sadar",
+      "image": "/images/explore/hills.jpg",
+      "nearby": [
+        {
+          "placeId": "nilachal",
+          "relationship": "Nearby; listing estimates 0.9 km"
+        },
+        {
+          "placeId": "nilachal-love",
+          "relationship": "Nearby in Nilachal"
+        },
+        {
+          "placeId": "meghla",
+          "relationship": "Listing estimates 1.9 km; verify route"
+        },
+        {
+          "placeId": "golden-temple",
+          "relationship": "Sadar sightseeing route"
+        },
+        {
+          "placeId": "prantik",
+          "relationship": "Separate short trip"
+        }
+      ],
+      "sourceText": [
+        "Ecosense Resort",
+        "এলাকা: Nilachal Road, Bandarban Sadar",
+        "কাছাকাছি / একই ভ্রমণ-করিডরের জায়গা:",
+        "Nilachal Tourist Center / Nilachal Viewpoint — খুব কাছাকাছি",
+        "Nilachal Love Point — নিকটবর্তী",
+        "Meghla Tourism Complex — প্রায় ১.৯ কিমি বলে একটি listing-এ উল্লেখ",
+        "Golden Temple — Bandarban Sadar sightseeing route",
+        "Prantik Lake — শহর/সদর এলাকার আলাদা short trip",
+        "নোট: Ecosense-এর লোকেশন Nilachal এলাকায়। প্রকাশিত listing-এ Nilachal Tourist Center প্রায় ০.৯ কিমি এবং Meghla প্রায় ১.৯ কিমি বলা হয়েছে; যাত্রার আগে map route যাচাই করুন।"
+      ],
+      "bookable": false
+    },
+    {
+      "id": "guide-3",
+      "name": "Nilachol Nilambori Resort",
+      "location": "Porjoton Complex, Nilachal Road, Bandarban",
+      "regionId": "sadar",
+      "image": "/images/explore/hill-deck.jpg",
+      "nearby": [
+        {
+          "placeId": "nilachal",
+          "relationship": "Same tourism area; sunrise, sunset and town views"
+        },
+        {
+          "placeId": "meghla",
+          "relationship": "Separate drive on town route"
+        },
+        {
+          "placeId": "golden-temple",
+          "relationship": "Town sightseeing route"
+        }
+      ],
+      "sourceText": [
+        "Nilachol Nilambori Resort",
+        "এলাকা: Porjoton Complex, Nilachal Road, Bandarban",
+        "কাছাকাছি / একই ভ্রমণ-করিডরের জায়গা:",
+        "Nilachal Hill Viewpoint — একই পর্যটন কমপ্লেক্স/এলাকা",
+        "Nilachal Sunset & Sunrise View",
+        "Bandarban Town panoramic view",
+        "Meghla Tourist Complex — গাড়িতে শহর-সদর রুটে",
+        "Golden Temple — শহরের sightseeing route",
+        "নোট: এটি Nilachal পর্যটন এলাকার ভেতরে/কাছাকাছি বলে তালিকাভুক্ত; নির্দিষ্ট কটেজ/গেট থেকে হাঁটার দূরত্ব যাচাই করুন।"
+      ],
+      "bookable": false
+    },
+    {
+      "id": "guide-4",
+      "name": "Cloudy Inn Resort",
+      "location": "Golden Buddha Temple Area, Kana Para Road, Bandarban",
+      "regionId": "sadar",
+      "image": "/images/explore/hills.jpg",
+      "nearby": [
+        {
+          "placeId": "golden-temple",
+          "relationship": "Nearby in temple area"
+        },
+        {
+          "placeId": "nilachal",
+          "relationship": "Sightseeing itinerary; not immediately adjacent"
+        },
+        {
+          "placeId": "meghla",
+          "relationship": "Sightseeing itinerary; not immediately adjacent"
+        },
+        {
+          "placeId": "shoilo-propat",
+          "relationship": "Chimbuk–Thanchi road trip"
+        },
+        {
+          "placeId": "chimbuk",
+          "relationship": "Longer road trip"
+        }
+      ],
+      "sourceText": [
+        "Cloudy Inn Resort",
+        "এলাকা: Golden Buddha Temple Area, Kana Para Road, Bandarban",
+        "কাছাকাছি / একই ভ্রমণ-করিডরের জায়গা:",
+        "Golden Temple (Buddha Dhatu Jadi) — নিকটবর্তী",
+        "Nilachal Tourist Center — সাধারণ sightseeing itinerary-তে",
+        "Meghla Tourist Complex — সাধারণ sightseeing itinerary-তে",
+        "Shoilo Propat — Chimbuk/Thanchi road trip",
+        "Chimbuk Hill — একই দিনের দীর্ঘতর road trip",
+        "নোট: রিসোর্টটি Golden Buddha Temple এলাকার কাছে। Nilachal ও Meghla-ও রিসোর্টের sightseeing itinerary-তে উল্লেখ আছে; এগুলো একেবারে পাশের জায়গা নয়।"
+      ],
+      "bookable": false
+    },
+    {
+      "id": "guide-5",
+      "name": "Venus Resort Bandarban",
+      "location": "Meghla, Lal Mohan Bahadur Bagan, Bandarban",
+      "regionId": "sadar",
+      "image": "/images/explore/bridge.jpg",
+      "nearby": [
+        {
+          "placeId": "meghla",
+          "relationship": "Same area, including hanging bridge and lake"
+        },
+        {
+          "placeId": "golden-temple",
+          "relationship": "Sightseeing option; verify walking route"
+        },
+        {
+          "placeId": "prantik",
+          "relationship": "Separate Sadar trip"
+        },
+        {
+          "placeId": "nilachal",
+          "relationship": "Sadar sightseeing route"
+        }
+      ],
+      "sourceText": [
+        "Venus Resort Bandarban",
+        "এলাকা: Meghla, Lal Mohan Bahadur Bagan, Bandarban",
+        "কাছাকাছি / একই ভ্রমণ-করিডরের জায়গা:",
+        "Meghla Tourist Complex — একই Meghla এলাকায়",
+        "Meghla Hanging Bridge & Lake",
+        "Golden Temple (Buddha Dhatu Jadi) — নিকটবর্তী sightseeing option",
+        "Prantik Lake — Bandarban Sadar-এর আলাদা trip",
+        "Nilachal — Bandarban Sadar sightseeing route",
+        "নোট: Venus Resort Meghla এলাকায় অবস্থিত; Golden Temple-এ হেঁটে যাওয়া যায় বলে একটি visitor listing-এ উল্লেখ আছে। হাঁটার নিরাপদ রাস্তা যাচাই করুন।"
+      ],
+      "bookable": false
+    },
+    {
+      "id": "guide-6",
+      "name": "Parjatan Motel Bandarban",
+      "location": "Meghla / Maghla Talukdarpara, Bandarban",
+      "regionId": "sadar",
+      "image": "/images/explore/bridge.jpg",
+      "nearby": [
+        {
+          "placeId": "meghla",
+          "relationship": "Nearby, including lake and hanging bridge"
+        },
+        {
+          "placeId": "golden-temple",
+          "relationship": "Town sightseeing route"
+        },
+        {
+          "placeId": "nilachal",
+          "relationship": "Separate drive"
+        },
+        {
+          "placeId": "prantik",
+          "relationship": "Separate drive"
+        }
+      ],
+      "sourceText": [
+        "Parjatan Motel Bandarban",
+        "এলাকা: Meghla / Maghla Talukdarpara, Bandarban",
+        "কাছাকাছি / একই ভ্রমণ-করিডরের জায়গা:",
+        "Meghla Tourist Complex — নিকটবর্তী",
+        "Meghla Lake & Hanging Bridge",
+        "Golden Temple — শহর-সদর sightseeing route",
+        "Nilachal — গাড়িতে আলাদা trip",
+        "Prantik Lake — গাড়িতে আলাদা trip",
+        "নোট: সরকারি পর্যটন মোটেল হিসেবে Meghla এলাকার accommodation option। বর্তমান বুকিং ও প্রবেশ-তথ্য বাংলাদেশ পর্যটন করপোরেশনে যাচাই করুন।"
+      ],
+      "bookable": false
+    },
+    {
+      "id": "guide-7",
+      "name": "Green Peak Resort",
+      "location": "Meghla, TTC-এর বিপরীতে, Chattogram–Bandarban Highway",
+      "regionId": "sadar",
+      "image": "/images/explore/hills.jpg",
+      "nearby": [
+        {
+          "placeId": "meghla",
+          "relationship": "Same area, including hanging bridge and lake"
+        },
+        {
+          "placeId": "golden-temple",
+          "relationship": "Town sightseeing route"
+        },
+        {
+          "placeId": "nilachal",
+          "relationship": "Separate drive"
+        },
+        {
+          "placeId": "prantik",
+          "relationship": "Separate drive"
+        }
+      ],
+      "sourceText": [
+        "Green Peak Resort",
+        "এলাকা: Meghla, TTC-এর বিপরীতে, Chattogram–Bandarban Highway",
+        "কাছাকাছি / একই ভ্রমণ-করিডরের জায়গা:",
+        "Meghla Tourist Complex — একই এলাকার প্রধান আকর্ষণ",
+        "Meghla Hanging Bridge & Lake",
+        "Golden Temple — শহর/সদর sightseeing route",
+        "Nilachal — গাড়িতে আলাদা trip",
+        "Prantik Lake — গাড়িতে আলাদা trip",
+        "নোট: রিসোর্টটি Meghla highway-side এলাকায়। নির্দিষ্ট walking distance আলাদাভাবে যাচাই করা হয়নি।"
+      ],
+      "bookable": false
+    },
+    {
+      "id": "guide-8",
+      "name": "Hillside Resort, Milonchhori",
+      "location": "Milonchhori, Bandarban–Thanchi / Chimbuk Road",
+      "regionId": "sadar",
+      "image": "/images/explore/hills.jpg",
+      "nearby": [
+        {
+          "placeId": "milonchhori",
+          "relationship": "Same area; hill and valley views"
+        },
+        {
+          "placeId": "shoilo-propat",
+          "relationship": "Same road corridor; distance unverified"
+        },
+        {
+          "placeId": "chimbuk",
+          "relationship": "Road trip"
+        },
+        {
+          "placeId": "nilgiri",
+          "relationship": "Longer road trip"
+        }
+      ],
+      "sourceText": [
+        "Hillside Resort, Milonchhori",
+        "এলাকা: Milonchhori, Bandarban–Thanchi / Chimbuk Road",
+        "কাছাকাছি / একই ভ্রমণ-করিডরের জায়গা:",
+        "Milonchhori Hill & Valley View — একই এলাকা",
+        "Shoilo Propat Waterfall — একই road corridor",
+        "Chimbuk Hill — গাড়িতে road trip",
+        "Nilgiri — দীর্ঘতর Thanchi/Ruma road trip",
+        "Bandarban Town viewpoints — শহরের দিকে",
+        "নোট: রিসোর্টটি Milonchhori/Chimbuk Road corridor-এ; প্রতিটি spot-এর road distance নির্দিষ্টভাবে যাচাই করা হয়নি।"
+      ],
+      "bookable": false
+    },
+    {
+      "id": "guide-9",
+      "name": "Bandarban Hill Resort / Bono Nibas Hill Resort",
+      "location": "Chimbuk Road, Bandarban",
+      "regionId": "chimbuk-nilgiri",
+      "image": "/images/explore/hill-deck.jpg",
+      "nearby": [
+        {
+          "placeId": "milonchhori",
+          "relationship": "Chimbuk Road corridor"
+        },
+        {
+          "placeId": "shoilo-propat",
+          "relationship": "Thanchi road corridor"
+        },
+        {
+          "placeId": "chimbuk",
+          "relationship": "Same road route"
+        },
+        {
+          "placeId": "nilgiri",
+          "relationship": "Longer mountain road trip"
+        }
+      ],
+      "sourceText": [
+        "Bandarban Hill Resort / Bono Nibas Hill Resort",
+        "এলাকা: Chimbuk Road, Bandarban",
+        "কাছাকাছি / একই ভ্রমণ-করিডরের জায়গা:",
+        "Milonchhori — Chimbuk Road corridor",
+        "Shoilo Propat — Thanchi road corridor",
+        "Chimbuk Hill — একই road route",
+        "Nilgiri — দীর্ঘতর পাহাড়ি road trip",
+        "Bandarban Town — কাছের urban base",
+        "নোট: নামটি কিছু অনলাইন তালিকায় Bandarban Hill Resort এবং Bono Nibas Hill Resort—দুইভাবে দেখা যায়; বুকিংয়ের আগে সঠিক নাম/লোকেশন নিশ্চিত করুন।"
+      ],
+      "bookable": false
+    },
+    {
+      "id": "guide-10",
+      "name": "Labah Tong Hill Resort",
+      "location": "Hafezgona, Chimbuk Road, Bandarban",
+      "regionId": "chimbuk-nilgiri",
+      "image": "/images/explore/hills.jpg",
+      "nearby": [
+        {
+          "placeId": "chimbuk",
+          "relationship": "Along Chimbuk Road"
+        },
+        {
+          "placeId": "shoilo-propat",
+          "relationship": "Wider road corridor"
+        },
+        {
+          "placeId": "milonchhori",
+          "relationship": "Toward town"
+        },
+        {
+          "placeId": "nilgiri",
+          "relationship": "Longer mountain road trip"
+        }
+      ],
+      "sourceText": [
+        "Labah Tong Hill Resort",
+        "এলাকা: Hafezgona, Chimbuk Road, Bandarban",
+        "কাছাকাছি / একই ভ্রমণ-করিডরের জায়গা:",
+        "Chimbuk Hill — Chimbuk Road ধরে",
+        "Shoilo Propat — একই বৃহত্তর road corridor",
+        "Milonchhori — শহরের দিকের পাহাড়ি এলাকা",
+        "Nilgiri — দীর্ঘতর পাহাড়ি road trip",
+        "নোট: চিম্বুক রোডের পাহাড়ি পরিবেশে অবস্থিত; সুনির্দিষ্ট নিকটতম spot distance প্রকাশিত তথ্য দিয়ে নিশ্চিত করা যায়নি।"
+      ],
+      "bookable": false
+    },
+    {
+      "id": "guide-11",
+      "name": "Nilgiri Hill Resort",
+      "location": "Nilgiri, Bandarban–Thanchi Road",
+      "regionId": "chimbuk-nilgiri",
+      "image": "/images/explore/hill-deck.jpg",
+      "nearby": [
+        {
+          "placeId": "nilgiri",
+          "relationship": "Same tourism area; cloud and mountain views"
+        },
+        {
+          "placeId": "chimbuk",
+          "relationship": "Road route toward town"
+        }
+      ],
+      "sourceText": [
+        "Nilgiri Hill Resort",
+        "এলাকা: Nilgiri, Bandarban–Thanchi Road",
+        "কাছাকাছি / একই ভ্রমণ-করিডরের জায়গা:",
+        "Nilgiri Viewpoint — রিসোর্টের একই পর্যটন এলাকা",
+        "Cloud & Mountain Range View — রিসোর্ট/ভিউপয়েন্ট এলাকা",
+        "Chimbuk Hill — শহরের দিকের road route",
+        "Thanchi route-এর পাহাড়ি দৃশ্য ও viewpoint",
+        "নোট: Nilgiri Hill Resort একটি viewpoint destination-ও; প্রবেশাধিকার, বুকিং এবং যাতায়াতের বর্তমান নিয়ম আগে যাচাই করুন।"
+      ],
+      "bookable": false
+    },
+    {
+      "id": "guide-12",
+      "name": "Lama Hill Station & Basecamp",
+      "location": "Mirinja Valley, Lama, Bandarban",
+      "regionId": "lama",
+      "image": "/images/explore/hills.jpg",
+      "nearby": [
+        {
+          "placeId": "mirinja",
+          "relationship": "Same area; sunrise and sunset viewpoints"
+        },
+        {
+          "placeId": "sukhia",
+          "relationship": "Confirm local route"
+        },
+        {
+          "placeId": "fashiakhali",
+          "relationship": "Separate Lama-region trip"
+        },
+        {
+          "placeId": "quantum",
+          "relationship": "Separate Lama-region trip"
+        }
+      ],
+      "sourceText": [
+        "Lama Hill Station & Basecamp",
+        "এলাকা: Mirinja Valley, Lama, Bandarban",
+        "কাছাকাছি / একই ভ্রমণ-করিডরের জায়গা:",
+        "Mirinja Valley Viewpoint — একই এলাকা",
+        "Mirinja sunrise / sunset viewpoints",
+        "Sukhia Valley — স্থানীয়ভাবে যাচাই করে দেখুন",
+        "Fashiakhali — Lama অঞ্চলের আলাদা trip",
+        "Quantum Foundation — Lama অঞ্চলের আলাদা trip",
+        "নোট: Mirinja Valley-র পাহাড়, মেঘ ও sunrise view-ই এই এলাকার প্রধান আকর্ষণ। প্রতিটি spot-এর সড়ক/হাঁটার দূরত্ব যাচাই করুন।"
+      ],
+      "bookable": false
+    },
+    {
+      "id": "guide-13",
+      "name": "Mirinja Valley Resort & Restaurant",
+      "location": "Mirinja Valley, Lama, Bandarban",
+      "regionId": "lama",
+      "image": "/images/explore/waterfall.jpg",
+      "nearby": [
+        {
+          "placeId": "mirinja",
+          "relationship": "Nearby valley viewpoint"
+        },
+        {
+          "placeId": "mirinja-falls",
+          "relationship": "Local hidden waterfall; verify route"
+        },
+        {
+          "placeId": "sukhia",
+          "relationship": "Same Lama region; verify route"
+        },
+        {
+          "placeId": "fashiakhali",
+          "relationship": "Separate trip"
+        },
+        {
+          "placeId": "quantum",
+          "relationship": "Separate trip"
+        }
+      ],
+      "sourceText": [
+        "Mirinja Valley Resort & Restaurant",
+        "এলাকা: Mirinja Valley, Lama, Bandarban",
+        "কাছাকাছি / একই ভ্রমণ-করিডরের জায়গা:",
+        "Mirinja Valley Viewpoint — নিকটবর্তী",
+        "Mirinja Falls — স্থানীয়ভাবে পরিচিত hidden waterfall; route verify করুন",
+        "Sukhia Valley — একই Lama region-এর scenic option",
+        "Fashiakhali — আলাদা trip",
+        "Quantum Foundation — আলাদা trip",
+        "নোট: রিসোর্টের listing-এ Mirinja Falls ও Sukhia Valley-র মতো প্রকৃতি-ভিত্তিক অভিজ্ঞতার কথা উল্লেখ আছে।"
+      ],
+      "bookable": false
+    },
+    {
+      "id": "guide-14",
+      "name": "Mount Valley Resort",
+      "location": "Mirinja Valley, Lama, Bandarban",
+      "regionId": "lama",
+      "image": "/images/explore/hill-deck.jpg",
+      "nearby": [
+        {
+          "placeId": "mirinja",
+          "relationship": "Same valley region; panoramic resort-deck views"
+        },
+        {
+          "placeId": "fashiakhali",
+          "relationship": "Separate trip"
+        },
+        {
+          "placeId": "quantum",
+          "relationship": "Separate trip"
+        }
+      ],
+      "sourceText": [
+        "Mount Valley Resort",
+        "এলাকা: Mirinja Valley, Lama, Bandarban",
+        "কাছাকাছি / একই ভ্রমণ-করিডরের জায়গা:",
+        "Mirinja Valley panoramic viewpoint — একই ridge/valley region",
+        "Hill & cloud view from resort deck",
+        "Mirinja Tourist Spot — একই Lama destination area",
+        "Fashiakhali ও Quantum Foundation — আলাদা trip",
+        "নোট: রিসোর্টটির deck থেকে panoramic valley view পাওয়া যায় বলে visitor descriptions-এ উল্লেখ আছে।"
+      ],
+      "bookable": false
+    }
+  ],
+  "notices": {
+    "photos": "Representative images from the supplied document, not verified photos of individual destinations or properties.",
+    "coordinates": "Destination pins show approximate areas, not verified entrances or navigation routes. Demo stays use their destination’s area pin.",
+    "trips": "Places on the same itinerary may require a separate drive or trek. Confirm local access and routes before travelling."
+  }
+}

@@ -1,2 +1,2 @@
-import ResortHub from "@/components/resorts/resort-hub";
-export default function Home() { return <ResortHub />; }
+import ResortHub from '@/components/resorts/resort-hub';
+export default function Page() { return <ResortHub />; }
