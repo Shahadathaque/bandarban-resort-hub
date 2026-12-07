@@ -3,7 +3,7 @@ import type { Resort } from './resorts';
 export type ExplorePlace = {
   id: string; name: string; regionId: string; lat: number; lng: number; kind: string;
   image: string; description: string; hidden: boolean; remote: boolean;
-  coordinateAccuracy: 'approximate'; demoStayId: string;
+  coordinateAccuracy: 'approximate' | 'verified'; stayIds: string[]; demoStayId: string;
 };
 export type GuideHotel = {
   id: string; name: string; location: string; regionId: string; image: string;

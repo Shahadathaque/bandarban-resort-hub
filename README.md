@@ -66,11 +66,29 @@ flowchart LR
 
 Choose **Explore Places** from the customer navigation or the Book Hotel / Explore Places switch. Start on the Bangladesh map, select the highlighted **Bandarban** district, then scroll the mouse wheel or pinch the trackpad to zoom. Click and drag in any direction to pan, swipe horizontally on a trackpad (or use Shift+wheel) to move sideways, right-drag to tilt/rotate, switch between Satellite and Map views, or toggle 3D elevation. Selecting a named pin or destination closes the expanded map and smoothly scrolls to its full photo gallery, live room details, nightly prices, amenities, and nearby discoveries. Switch between Places and Stays & prices to see destination or accommodation-price pins.
 
-`shared/explore.json` contains the 33 destinations, eight region groupings, and 14 hotel-to-attraction reference guides extracted from the supplied `faltu.docx`. Nearby places and separate road/trek itineraries retain their distinctions. The five embedded images are representative; map coordinates are approximate area pins. The reference hotels are guide entries without booking inventory.
+`shared/explore.json` supplies the initial 33 destinations, eight region groupings, and 14 hotel-to-attraction reference guides extracted from the supplied `faltu.docx`. Destinations are migrated into the database once; admin edits and publication status persist across restarts. Admin → Map places supports destination creation, coordinates validated inside Bandarban, photo uploads, descriptions and publication. Hotel forms link properties to destinations and curated nearby places. `/api/explore` reads published destinations and their published linked properties from the database, and the customer details support multiple hotels per destination. Nearby places and separate road/trek itineraries retain their distinctions. The five embedded images are representative; map coordinates are approximate area pins. The reference hotels are guide entries without booking inventory.
 
 In local demo mode, `seedExploreDemo` adds one fictional hotel, resort, or jhum cottage per destination, with a room type and persisted price/inventory. Seeding is idempotent and preserves subsequent management edits. All destination content and published demo stays are fetched through `GET /api/explore`; booking requests use the existing backend inventory and price checks. No existing sample resort is matched to a destination.
 
 The map uses MapLibre GL JS with Mapterhorn elevation tiles for actual 3D terrain, Esri World Imagery for satellite view, OpenStreetMap for street view, and a locally served geoBoundaries district layer. WebGL and Internet access are needed for 3D imagery/elevation. A Leaflet 2D map with wheel/pinch zoom is available if WebGL cannot initialize; local boundaries and pins remain usable when tiles fail. Other districts have no selectable content. See `ASSETS.md` for map and image attribution.
+
+## Input and output sections
+
+Both management portals include an **Inputs & outputs** guide listing each feature's form and where its result appears.
+
+| Feature | Input | Output |
+| --- | --- | --- |
+| Map pins and place photos | Admin → Map places → Add / Edit place | Customer → Explore Places map and destination galleries |
+| Hotels, cover photos, destination and nearby-place links | Admin → Resorts → Add resort; assigned hotel → Edit details | Published hotel listings, destination hotel selector, nearby discovery cards |
+| Hotel credentials | Admin → Hotel accounts → Create hotel login | Hotel portal login restricted to the assigned property |
+| Rooms, prices, room photos, facilities | Hotel or admin → Rooms & rates | Customer room cards, galleries and checkout |
+| Inventory and date blocks | Hotel or admin → Availability | Customer date-specific available room counts |
+| Booking requests | Customer room/date selection and demo checkout | Hotel → Booking requests; customer → My trips |
+| Confirmations and declines | Assigned hotel → Booking requests | Customer trip status and any full demo refund |
+| Cancellation and refund | Customer → My trips; admin → Payments & refunds | Released inventory and simulated refund records |
+| Saved stays and comparison | Customer hearts and comparison checkboxes | Browser-local saved collection and comparison view |
+
+The connected-flow audit uses an isolated temporary SQLite database and upload folder to exercise place creation/publication/hiding, uploaded place and room images, admin-only hotel creation, assignment and ownership isolation, multiple hotels at one destination, live rate updates, booking price snapshots, and persistence across reopening the database. MySQL compatibility is implemented through the adapter; no live MySQL service or live payment gateway is verified in this local run.
 
 ## Configuration
 

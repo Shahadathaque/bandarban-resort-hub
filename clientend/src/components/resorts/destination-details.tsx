@@ -13,8 +13,13 @@ type Props = {
   onSelect: (id: string) => void; onStay: (resort: Resort) => void; onBackMap: () => void;
 };
 
-export default function DestinationDetails({ place, data, suggestions, onSelect, onStay, onBackMap }: Props) {
-  const stay = data.stays.find(item => item.id === place.demoStayId);
+export default function DestinationDetails(props: Props) {
+  const stays=props.data.stays.filter(stay=>stay.explorePlaceId===props.place.id);
+  const [stayId,setStayId]=useState(stays[0]?.id||'');
+  const stay=stays.find(item=>item.id===stayId)||stays[0];
+  return <>{stays.length>1&&<label className="story-stay-picker">Hotels at this destination<select value={stay?.id||''} onChange={event=>setStayId(event.target.value)}>{stays.map(stay=><option value={stay.id} key={stay.id}>{stay.name} · {money(stay.price)} / night</option>)}</select></label>}<DestinationDetailsBody key={stay?.id||'none'} {...props} stay={stay}/></>;
+}
+function DestinationDetailsBody({ place, data, suggestions, onSelect, onStay, onBackMap, stay }: Props & {stay?:Resort}) {
   const [details, setDetails] = useState<{ resort: Resort; rooms: LiveRoom[] } | null>(null);
   const [loading, setLoading] = useState(Boolean(stay));
   const [error, setError] = useState('');
@@ -33,7 +38,7 @@ export default function DestinationDetails({ place, data, suggestions, onSelect,
       .catch(cause => { if (active) setError((cause as Error).message); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [stay?.id, attempt]);
+  }, [stay, attempt]);
 
   const photos = [
     { image: place.image, title: `${place.name} · representative scenery` },
@@ -69,10 +74,10 @@ export default function DestinationDetails({ place, data, suggestions, onSelect,
         </section>
         <section className="story-discoveries">
           <div className="story-section-title"><div><span className="eyebrow">THERE’S MORE AROUND THE CORNER</span><h3>Hidden gems & nearby discoveries.</h3></div><Sparkles size={26} strokeWidth={1.3}/></div>
-          <p className="story-section-description">Explore more of {region}. These places share a region; some need a separate drive or trek.</p>
-          {suggestions.length ? <div className="discovery-photo-grid">{suggestions.map(item => <button className="discovery-photo-card" key={item.id} onClick={() => onSelect(item.id)}><div><img src={item.image} alt={`Representative ${item.kind.toLowerCase()} scenery`} loading="lazy"/>{item.hidden && <span><Sparkles size={11}/>Hidden gem</span>}<i><ArrowUpRight size={18}/></i></div><h4>{item.name}</h4><p>{item.kind} · {data.regions.find(region => region.id === item.regionId)?.name}</p></button>)}</div> : <p className="access-note">The supplied guide does not identify other nearby places for this area. Choose another pin to explore more.</p>}
+          <p className="story-section-description">Explore more of {region}. Curated hotel links and other same-region suggestions; some need a separate drive or trek.</p>
+          {suggestions.length ? <div className="discovery-photo-grid">{suggestions.map(item => <button className="discovery-photo-card" key={item.id} onClick={() => onSelect(item.id)}><div><img src={assetURL(item.image)} alt={`Representative ${item.kind.toLowerCase()} scenery`} loading="lazy"/>{item.hidden && <span><Sparkles size={11}/>Hidden gem</span>}<i><ArrowUpRight size={18}/></i></div><h4>{item.name}</h4><p>{item.kind} · {data.regions.find(region => region.id === item.regionId)?.name}</p></button>)}</div> : <p className="access-note">The supplied guide does not identify other nearby places for this area. Choose another pin to explore more.</p>}
         </section>
-        {hotels.length > 0 && <details className="story-source-guide"><summary><div><span className="eyebrow">FROM YOUR DOCUMENT</span><h3>Hotel & attraction connections</h3><p>{hotels.length} reference hotel{hotels.length > 1 ? 's' : ''} mention this destination</p></div><ChevronDown size={20}/></summary><p>These guide hotels have no booking inventory here. The relationship labels distinguish nearby spots from longer trips.</p>{hotels.map(hotel => <details key={hotel.id} className="story-guide-hotel"><summary>{hotel.name}<ChevronDown size={16}/></summary><p>{hotel.location}</p><div>{hotel.nearby.map(link => { const destination = data.places.find(item => item.id === link.placeId); return destination && <button key={link.placeId} onClick={() => onSelect(link.placeId)}><img src={destination.image} alt="" loading="lazy"/><span><strong>{destination.name}</strong><small>{link.relationship}</small></span><ArrowUpRight size={15}/></button>; })}</div></details>)}</details>}
+        {hotels.length > 0 && <details className="story-source-guide"><summary><div><span className="eyebrow">FROM YOUR DOCUMENT</span><h3>Hotel & attraction connections</h3><p>{hotels.length} reference hotel{hotels.length > 1 ? 's' : ''} mention this destination</p></div><ChevronDown size={20}/></summary><p>These guide hotels have no booking inventory here. The relationship labels distinguish nearby spots from longer trips.</p>{hotels.map(hotel => <details key={hotel.id} className="story-guide-hotel"><summary>{hotel.name}<ChevronDown size={16}/></summary><p>{hotel.location}</p><div>{hotel.nearby.map(link => { const destination = data.places.find(item => item.id === link.placeId); return destination && <button key={link.placeId} onClick={() => onSelect(link.placeId)}><img src={assetURL(destination.image)} alt="" loading="lazy"/><span><strong>{destination.name}</strong><small>{link.relationship}</small></span><ArrowUpRight size={15}/></button>; })}</div></details>)}</details>}
       </div>
       <aside className="story-booking-aside"><div className="story-booking-summary"><span className="eyebrow">YOUR BASE IN THE HILLS</span><h3>{displayStay?.name || place.name}</h3>{displayStay && <><p className="story-summary-rate"><strong>{money(displayStay.price)}</strong><span> / night</span></p><small>Starting demo rate · Select dates to check availability</small><div className="story-summary-specs"><span><BedDouble size={17}/>{details?.rooms.length ?? '—'} room type{details?.rooms.length === 1 ? '' : 's'}</span><span><Users size={17}/>Up to {displayStay.capacity} guests / room</span></div><button className="button full" disabled={loading || Boolean(error) || !details?.rooms.length} onClick={() => onStay(displayStay)}>View rooms & book <ArrowUpRight size={16}/></button></>}
         <a href={mapsURL} target="_blank" rel="noreferrer" className="story-google-link"><MapPin size={16}/>Open destination in Google Maps<ExternalLink size={13}/></a><p className="story-demo-policy"><ShieldCheck size={17}/>Demo bookings only. Availability and totals are checked by the backend. No real payment is collected.</p>

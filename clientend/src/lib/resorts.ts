@@ -1,5 +1,5 @@
 export type Resort = {
-  id: string; name: string; location: string; area: string; price: number; rating: number;
+  explorePlaceId?: string; nearbyPlaceIds?: string[]; fictional?: boolean; id: string; name: string; location: string; area: string; price: number; rating: number;
   reviews: number; image: string; tag: string; category: string; amenities: string[];
   description: string; capacity: number; room: string;
 };

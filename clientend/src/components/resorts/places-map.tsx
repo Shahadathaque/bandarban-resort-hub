@@ -5,6 +5,7 @@ import type * as MapLibre from 'maplibre-gl';
 import type { FeatureCollection, Geometry, Position } from 'geojson';
 import type { ExplorePlace } from '@/lib/explore';
 import { countryBounds, createExploreMapStyle } from '@/lib/terrain-map';
+import { assetURL } from '@/lib/api';
 import { horizontalWheelPan } from '@/lib/map-gestures';
 import FlatPlacesMap from './flat-places-map';
 
@@ -149,7 +150,7 @@ export default function PlacesMap(props: Props) {
         price.textContent = `৳${(props.stayPrices[place.demoStayId] || 0).toLocaleString('en-BD')}`;
         element.append(price);
       } else {
-        const photo = document.createElement('img'); photo.src = place.image; photo.alt = ''; photo.draggable = false; photo.className = 'terrain-pin-photo';
+        const photo = document.createElement('img'); photo.src = assetURL(place.image); photo.alt = ''; photo.draggable = false; photo.className = 'terrain-pin-photo';
         const icon = document.createElement('span'); icon.className = 'terrain-pin-symbol'; icon.textContent = place.hidden ? '✦' : '●';
         element.append(photo, icon);
       }

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, BedDouble, Compass, Expand, Layers, MapPin, Mountain, Search, Sparkles } from 'lucide-react';
-import { api } from '@/lib/api';
+import { api, assetURL } from '@/lib/api';
 import type { Resort } from '@/lib/resorts';
 import type { ExploreData } from '@/lib/explore';
 import PlacesMap from './places-map';
@@ -31,8 +31,8 @@ export default function ExplorePlaces({ onStay, initialPlaceId = null }: { onSta
     let active = true;
     setError('');
     const load = () => api<ExploreData>('/explore').then(result => { if (active) { setData(result); setError(''); } }).catch(cause => { if (active) setError((cause as Error).message); });
-    void load(); window.addEventListener('focus', load);
-    return () => { active = false; window.removeEventListener('focus', load); };
+    void load(); window.addEventListener('focus', load); const timer=setInterval(load,20000);
+    return () => { active = false; clearInterval(timer); window.removeEventListener('focus', load); };
   }, [attempt]);
 
   useEffect(() => {
@@ -47,7 +47,7 @@ export default function ExplorePlaces({ onStay, initialPlaceId = null }: { onSta
 
   const places = useMemo(() => data?.places.filter(place => (region === 'all' || place.regionId === region) && (!gemsOnly || place.hidden) && `${place.name} ${data.regions.find(item => item.id === place.regionId)?.name} ${place.kind}`.toLowerCase().includes(query.toLowerCase())) || [], [data, region, gemsOnly, query]);
   const selected = data?.places.find(place => place.id === selectedId);
-  const suggestions = useMemo(() => selected ? (data?.places.filter(place => place.id !== selected.id && place.regionId === selected.regionId) || []).sort((a, b) => Number(b.hidden) - Number(a.hidden)).slice(0, 6) : [], [data, selected]);
+  const suggestions = useMemo(() => selected ? (data?.places.filter(place => place.id !== selected.id && (place.regionId === selected.regionId || data?.stays.some(stay=>stay.explorePlaceId===selected.id && stay.nearbyPlaceIds?.includes(place.id)))) || []).sort((a, b) => Number(b.hidden) - Number(a.hidden)).slice(0, 6) : [], [data, selected]);
   const relatedIds = useMemo(() => suggestions.map(place => place.id), [suggestions]);
   const stayNames = useMemo(() => Object.fromEntries(data?.stays.map(stay => [stay.id, stay.name]) || []), [data]);
   const stayPrices = useMemo(() => Object.fromEntries(data?.stays.map(stay => [stay.id, stay.price]) || []), [data]);
@@ -69,7 +69,7 @@ export default function ExplorePlaces({ onStay, initialPlaceId = null }: { onSta
   </div>;
 
   return <section className="atlas-page container">
-    <div className="atlas-heading"><div><span className="eyebrow"><span/>A LITTLE CLOSER TO NATURE</span><h1>Find your corner<br/>of <em>Bandarban.</em></h1></div><div className="atlas-heading-note"><Compass size={27} strokeWidth={1.2}/><p>Follow the hills. Find a hidden waterfall.<br/>Stay somewhere worth waking up in.</p><span>33 places. Countless little escapes.</span></div></div>
+    <div className="atlas-heading"><div><span className="eyebrow"><span/>A LITTLE CLOSER TO NATURE</span><h1>Find your corner<br/>of <em>Bandarban.</em></h1></div><div className="atlas-heading-note"><Compass size={27} strokeWidth={1.2}/><p>Follow the hills. Find a hidden waterfall.<br/>Stay somewhere worth waking up in.</p><span>{data?.places.length ?? '…'} places. Countless little escapes.</span></div></div>
     <div className="atlas-demo-note"><Sparkles size={14}/><p>Demo preview · Fictional stays, sample rates and representative photography. Destination pins are approximate.</p></div>
     {error && <div className="notice explore-error" role="alert"><p>{error}</p><button className="outline-button" onClick={() => setAttempt(value => value + 1)}>Retry</button></div>}
     {!data && !error && <div className="explore-loading" role="status"><Compass size={30}/>Gathering your destinations…</div>}
@@ -81,7 +81,7 @@ export default function ExplorePlaces({ onStay, initialPlaceId = null }: { onSta
           <aside className="atlas-floating-panel">
             {!district ? <div className="atlas-country-card"><div className="atlas-country-icon"><Mountain size={30} strokeWidth={1.2}/></div><span className="eyebrow">THE HILLS ARE CALLING</span><h2>A different kind<br/>of getaway.</h2><p>Start with Bandarban. Wander through cloud-covered ridges, quiet valleys and the places in between.</p><div className="atlas-country-stats"><span><strong>{data.places.length}</strong>places</span><span><strong>{data.stays.length}</strong>demo stays</span></div><button className="button" onClick={() => setDistrict(true)}>Explore Bandarban <ArrowUpRight size={16}/></button><small>Or click the highlighted district on the map.</small></div> : <>
               <div className="atlas-panel-header"><button className="atlas-back" onClick={resetCountry}><ArrowLeft size={14}/>Bangladesh</button><h2>Where to next?</h2><label className="atlas-search"><Search size={16}/><input aria-label="Search destinations" value={query} onChange={event => setQuery(event.target.value)} placeholder="Find a lake, hill or waterfall…"/>{query && <button aria-label="Clear destination search" onClick={() => setQuery('')}>×</button>}</label><div className="atlas-panel-filters"><select aria-label="Filter by region" value={region} onChange={event => setRegion(event.target.value)}><option value="all">All areas</option>{data.regions.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select><button className={gemsOnly ? 'active' : ''} aria-pressed={gemsOnly} onClick={() => setGemsOnly(!gemsOnly)}><Sparkles size={13}/>Hidden gems</button></div></div>
-              <div className="atlas-place-list" aria-label="Bandarban destinations">{places.map(place => <button key={place.id} className={selectedId === place.id ? 'active' : ''} onClick={() => selectPlace(place.id)} aria-pressed={selectedId === place.id}><img src={place.image} alt="" loading="lazy"/><span><strong>{place.name}</strong><small>{place.kind} · {data.regions.find(item => item.id === place.regionId)?.name}</small></span>{place.hidden ? <Sparkles size={14}/> : <ArrowUpRight size={14}/>}</button>)}{places.length === 0 && <div className="atlas-list-empty"><p>No places match your filters.</p><button className="text-button" onClick={() => { setQuery(''); setRegion('all'); setGemsOnly(false); }}>Show all places</button></div>}</div>
+              <div className="atlas-place-list" aria-label="Bandarban destinations">{places.map(place => <button key={place.id} className={selectedId === place.id ? 'active' : ''} onClick={() => selectPlace(place.id)} aria-pressed={selectedId === place.id}><img src={assetURL(place.image)} alt="" loading="lazy"/><span><strong>{place.name}</strong><small>{place.kind} · {data.regions.find(item => item.id === place.regionId)?.name}</small></span>{place.hidden ? <Sparkles size={14}/> : <ArrowUpRight size={14}/>}</button>)}{places.length === 0 && <div className="atlas-list-empty"><p>No places match your filters.</p><button className="text-button" onClick={() => { setQuery(''); setRegion('all'); setGemsOnly(false); }}>Show all places</button></div>}</div>
             </>}
           </aside>
           <div className="atlas-map-overlay-controls">{mapControls}</div>

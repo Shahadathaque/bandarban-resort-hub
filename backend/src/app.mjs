@@ -7,8 +7,8 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { randomUUID, randomBytes } from 'node:crypto';
 import { z } from 'zod';
-import { exploreCatalog } from './explore.mjs';
-import { registerSchema,loginSchema,bookingSchema,datesSchema,roomSchema,resortSchema,nightsBetween,calculatePrice,calculateRefund } from './validation.mjs';
+import { exploreCatalog, insideBandarban, placeJSON } from './explore.mjs';
+import { placeSchema,registerSchema,loginSchema,bookingSchema,datesSchema,roomSchema,resortSchema,nightsBetween,calculatePrice,calculateRefund } from './validation.mjs';
 
 export function createApp(db, options = {}) {
   const production = process.env.NODE_ENV === 'production';
@@ -112,12 +112,35 @@ export function createApp(db, options = {}) {
     res.json({resorts:await Promise.all(rows.map(publicResort))});
   });
   app.get('/api/explore',async(req,res)=>{
+    const places=(await db.all("SELECT * FROM places WHERE status='published'")).map(placeJSON);
+    const ids=new Set(places.map(place=>place.id));
     const rows=await db.all("SELECT * FROM resorts WHERE status='published'");
-    // Match by the seed's stable IDs; publication, rates and room details remain live.
-    const ids=new Set(exploreCatalog.places.map(place=>place.demoStayId));
-    const stays=await Promise.all(rows.filter(row=>ids.has(row.id)).map(publicResort));
-    res.json({...exploreCatalog,stays,demoMode});
+    const stays=await Promise.all(rows.filter(row=>ids.has(JSON.parse(row.metadata).explorePlaceId)).map(publicResort));
+    res.json({...exploreCatalog,places:places.map(place=>({...place,stayIds:stays.filter(stay=>stay.explorePlaceId===place.id).map(stay=>stay.id),demoStayId:stays.find(stay=>stay.explorePlaceId===place.id)?.id||''})),stays,guideHotels:exploreCatalog.guideHotels.map(hotel=>({...hotel,nearby:hotel.nearby.filter(link=>ids.has(link.placeId))})),demoMode});
   });
+  app.get('/api/manage/places',auth,roles('admin','owner'),async(req,res)=>{
+    const rows=await db.all(req.user.role==='admin'?'SELECT * FROM places':"SELECT * FROM places WHERE status='published'");
+    res.json({places:rows.map(placeJSON),regions:exploreCatalog.regions});
+  });
+  const validatePlace = input => {
+    if(!exploreCatalog.regions.some(region=>region.id===input.regionId))throw fail(400,'Select a valid Bandarban area.');
+    if(!insideBandarban(input.lng,input.lat))throw fail(400,'The pin must be inside Bandarban district.');
+  };
+  app.post('/api/manage/places',auth,roles('admin'),async(req,res)=>{
+    const input=placeSchema.parse(req.body);validatePlace(input);const id=randomUUID();
+    await db.run('INSERT INTO places (id,status,metadata) VALUES (?,?,?)',[id,input.status,JSON.stringify(input)]);
+    res.status(201).json({id});
+  });
+  app.patch('/api/manage/places/:id',auth,roles('admin'),async(req,res)=>{
+    const input=placeSchema.parse(req.body);validatePlace(input);
+    const row=await db.get('SELECT * FROM places WHERE id=?',[req.params.id]);if(!row)throw fail(404,'Place not found.');
+    await db.run('UPDATE places SET status=?,metadata=? WHERE id=?',[input.status,JSON.stringify({...JSON.parse(row.metadata),...input}),row.id]);res.json({ok:true});
+  });
+  async function validatePlaceLinks(input,existing={}) {
+    const previous=new Set([existing.explorePlaceId,...(existing.nearbyPlaceIds||[])].filter(Boolean));
+    for(const id of [input.explorePlaceId,...(input.nearbyPlaceIds||[])].filter(Boolean))
+      if(!await db.get(previous.has(id)?'SELECT id FROM places WHERE id=?':"SELECT id FROM places WHERE id=? AND status='published'",[id]))throw fail(400,'Select a published map destination.');
+  }
   app.get('/api/resorts/:id',async(req,res)=>{
     const row=await db.get("SELECT * FROM resorts WHERE id=? AND status='published'",[req.params.id]);
     if(!row) throw fail(404,'Resort not found.');
@@ -181,13 +204,13 @@ export function createApp(db, options = {}) {
     res.json({resorts:resorts.map(resortJSON),bookings:bookings.map(bookingJSON),users,rooms:rooms.map(roomJSON),payments,blocks,demoMode});
   });
   app.patch('/api/manage/resorts/:id',auth,roles('admin','owner'),async(req,res)=>{
-    const input=resortSchema.parse(req.body); const resort=await ownsResort(req.user,req.params.id);
+    const input=resortSchema.parse(req.body); const resort=await ownsResort(req.user,req.params.id); await validatePlaceLinks(input,JSON.parse(resort.metadata));
     const metadata={...JSON.parse(resort.metadata),...input};
     await db.run('UPDATE resorts SET name=?,area=?,location=?,metadata=? WHERE id=?',[input.name,input.area,input.location,JSON.stringify(metadata),resort.id]);
     res.json({ok:true});
   });
-  app.post('/api/manage/resorts',auth,roles('admin','owner'),async(req,res)=>{
-    const input=resortSchema.parse(req.body);const id=randomUUID();
+  app.post('/api/manage/resorts',auth,roles('admin'),async(req,res)=>{
+    const input=resortSchema.parse(req.body);await validatePlaceLinks(input);const id=randomUUID();
     const metadata={id,price:2500,rating:0,reviews:0,tag:'New retreat',capacity:2,room:'Standard Double',...input};
     await db.transaction(async tx=>{
       await tx.run('INSERT INTO resorts (id,owner_id,name,area,location,price,status,metadata) VALUES (?,?,?,?,?,?,?,?)',[id,req.user.id,input.name,input.area,input.location,2500,'pending',JSON.stringify(metadata)]);

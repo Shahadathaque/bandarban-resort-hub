@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { initializePlaces } from './explore.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -39,6 +40,7 @@ export async function openDatabase() {
     }};
   }
   for (const sql of [
+    `CREATE TABLE IF NOT EXISTS places (id VARCHAR(191) PRIMARY KEY, status VARCHAR(20) NOT NULL, metadata TEXT NOT NULL)`,
     `CREATE TABLE IF NOT EXISTS users (id VARCHAR(191) PRIMARY KEY, name VARCHAR(191) NOT NULL, email VARCHAR(191) NOT NULL UNIQUE, password_hash VARCHAR(255) NOT NULL, role VARCHAR(20) NOT NULL, session_version INTEGER NOT NULL DEFAULT 0, created_at VARCHAR(40) NOT NULL)`,
     `CREATE TABLE IF NOT EXISTS resorts (id VARCHAR(191) PRIMARY KEY, owner_id VARCHAR(191), name VARCHAR(191) NOT NULL, area VARCHAR(191) NOT NULL, location VARCHAR(255) NOT NULL, price INTEGER NOT NULL, status VARCHAR(20) NOT NULL, metadata TEXT NOT NULL, FOREIGN KEY(owner_id) REFERENCES users(id))`,
     `CREATE TABLE IF NOT EXISTS rooms (id VARCHAR(191) PRIMARY KEY, resort_id VARCHAR(191) NOT NULL, name VARCHAR(191) NOT NULL, price INTEGER NOT NULL, capacity INTEGER NOT NULL, inventory INTEGER NOT NULL, enabled INTEGER NOT NULL DEFAULT 1, metadata TEXT NOT NULL, FOREIGN KEY(resort_id) REFERENCES resorts(id))`,
@@ -48,5 +50,6 @@ export async function openDatabase() {
   ]) await database.run(sql);
   const userColumns=database.dialect==='sqlite'?await database.all('PRAGMA table_info(users)'):await database.all("SELECT COLUMN_NAME AS name FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='users'");
   if(!userColumns.some(column=>column.name==='session_version'))await database.run('ALTER TABLE users ADD COLUMN session_version INTEGER NOT NULL DEFAULT 0');
+  await initializePlaces(database);
   return database;
 }

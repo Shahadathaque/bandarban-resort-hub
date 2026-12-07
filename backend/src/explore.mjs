@@ -26,3 +26,26 @@ export async function seedExploreDemo(db) {
     }
   });
 }
+
+const boundary = JSON.parse(fs.readFileSync(new URL('../../shared/bandarban-boundary.json', import.meta.url), 'utf8'));
+export function insideBandarban(lng, lat) {
+  const inRing = ring => {
+    let inside = false;
+    for (let i=0,j=ring.length-1;i<ring.length;j=i++) {
+      const a=ring[i],b=ring[j];
+      if ((a[1]>lat)!==(b[1]>lat) && lng<(b[0]-a[0])*(lat-a[1])/(b[1]-a[1])+a[0]) inside=!inside;
+    }
+    return inside;
+  };
+  const polygons=boundary.type==='MultiPolygon'?boundary.coordinates:[boundary.coordinates];
+  return polygons.some(polygon=>inRing(polygon[0])&&!polygon.slice(1).some(inRing));
+}
+export const placeJSON = row => ({...JSON.parse(row.metadata),id:row.id,status:row.status});
+export async function initializePlaces(db) {
+  await db.transaction(async tx => {
+    for (const place of exploreCatalog.places) {
+      if (!await tx.get('SELECT id FROM places WHERE id=?',[place.id]))
+        await tx.run('INSERT INTO places (id,status,metadata) VALUES (?,?,?)',[place.id,'published',JSON.stringify(place)]);
+    }
+  });
+}
